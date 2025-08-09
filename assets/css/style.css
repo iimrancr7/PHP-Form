@@ -24,6 +24,7 @@ main{
 .container{
  width: 760px;
  margin: 0 auto;
+ padding: 1rem;
 }
 
 
@@ -31,6 +32,10 @@ main{
     margin-top: 2rem;
     border-radius: 1rem;
     background: #FFFFFF;
+}
+
+.success {
+    text-align: center;
 }
 
 h1{
@@ -45,6 +50,11 @@ form{
 label{
     font-size: 12px;
     font-weight: 100%;
+}
+
+p .error {
+    color: red;
+    margin-top: -5px;
 }
 
 input{

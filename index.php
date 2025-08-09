@@ -14,6 +14,8 @@
         <?php
             $name = $phone= $email = '';
             $employes = [];
+            $errors = [];
+            $success = '';
 
             if( $_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])){
                 $name = htmlspecialchars($_POST['name']);
@@ -33,7 +35,7 @@
                         'name' => $name,
                         'phone' => $phone,
                         'email' => $email
-                ];
+                        ];
 
                     array_push($_SESSION['employes'], $newEmployee);
 
@@ -42,34 +44,84 @@
                 if (isset($_SESSION['employes'])){
                     $employes = $_SESSION['employes'];
                 }
+
+                if (empty($name)){
+                    $errors['name'] = "Name Is Requerd" ;
+                }
+
+                if (empty($phone)){
+                    $errors['phone'] = "Phone Number Is Requerd" ;
+                }
+
+                if ( empty( $email)) {
+                    $errors['email'] = "Email is Requerd";
+                } elseif ( !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    $errors['email'] = "Invalide Email Formate";
+                }
+
+                if ( empty($errors) && !empty($name) && !empty($phone) && !empty($email)) {
+                    $success = "New Employee Added Successfully!";
+                }
             }
 
 
         ?>
 
         <div class="form-fill container">
+
+            
             <div>
+
+                <div class="success">
+                    <?php if( isset($success)): ?>
+
+                    <p style="color: green;"> <?php echo $success ?> </p>
+
+                <?php endif; ?>
+                </div>
+
                 <form method="POST" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
                 <div class="f-box">
 
                     <label for="username">Username</label>
 
-                    <input type="text" name="name">
+                    <input type="text" id="name" name="name" value="<?php echo $name;?>" readdir>
 
                 </div>
+
+                <?php if (isset($errors['name'])): ?>
+                    
+                    <p style="color:red; margin-top: -16px; margin-bottom:16px" ><?php echo $errors['name'];?></p>
+
+                <?php endif; ?>
+
                 <div class="f-box">
 
                     <label for="Phone">Phone Number</label>
 
-                    <input type="tel" name="phone">
+                    <input type="tel" name="phone" value="<?php echo $phone;?>" readdir>
 
                 </div>
+
+                <?php if (isset($errors['phone'])): ?>
+                    
+                    <p style="color:red; margin-top: -16px; margin-bottom:16px" ><?php echo $errors['phone']; ?></p>
+
+                <?php endif; ?>
+
+
                 <div class="f-box">
 
                     <label for="Email">Email</label>
-                    <input type="email" name="email">
+                    <input type="email" name="email" value="<?php echo $email;?>" readdir>
 
                 </div>
+
+                <?php if (isset($errors['email'])): ?>
+                    
+                    <p style="color:red; margin-top: -16px; margin-bottom:16px" ><?php echo $errors['email'];?></p>
+
+                <?php endif; ?>
                 
                 <div class="btn d-flex j-right">
                     <button tupe="submit" name="submit" >submit</button>
